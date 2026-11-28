@@ -1,13 +1,11 @@
 package com.evcharging.apigateway.config;
 
 import static org.springframework.cloud.gateway.server.mvc.filter.BeforeFilterFunctions.removeRequestHeader;
-import static org.springframework.cloud.gateway.server.mvc.filter.BeforeFilterFunctions.setRequestHeader;
 import static org.springframework.cloud.gateway.server.mvc.filter.BeforeFilterFunctions.uri;
 import static org.springframework.cloud.gateway.server.mvc.handler.GatewayRouterFunctions.route;
 import static org.springframework.cloud.gateway.server.mvc.handler.HandlerFunctions.http;
 import static org.springframework.web.servlet.function.RequestPredicates.path;
 
-import java.net.URI;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -36,11 +34,9 @@ public class GatewayRoutesConfig {
     private String energyServiceUrl;
 
     private RouterFunction<ServerResponse> proxyRoute(String id, String pathPattern, String targetUrl) {
-        String targetHost = URI.create(targetUrl).getAuthority();
         return route(id)
                 .route(path(pathPattern), http())
                 .before(removeRequestHeader("Host"))
-                .before(setRequestHeader("Host", targetHost))
                 .before(uri(targetUrl))
                 .build();
     }
