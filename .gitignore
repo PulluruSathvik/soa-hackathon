@@ -1,0 +1,20 @@
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+.vite/
+
+# Java / Maven / STS
+target/
+**/target/
+.metadata/
+**/.metadata/
+.settings/
+**/.settings/
+.classpath
+.project
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
