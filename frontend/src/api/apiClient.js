@@ -5,7 +5,7 @@ const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080';
 
 export const apiClient = axios.create({
   baseURL: BASE_URL,
-  timeout: 8000,
+  timeout: 45000,
   headers: {
     'Content-Type': 'application/json',
     'Accept': 'application/json',
@@ -39,7 +39,7 @@ apiClient.interceptors.response.use(
 export const checkGatewayHealth = async () => {
   const start = performance.now();
   try {
-    const res = await apiClient.get('/api/users', { timeout: 3000 });
+    const res = await apiClient.get('/api/users', { timeout: 25000 });
     const latencyMs = Math.round(performance.now() - start);
     return { online: true, status: res.status, latencyMs, service: 'user-service' };
   } catch (err) {
