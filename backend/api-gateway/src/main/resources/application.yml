@@ -1,5 +1,5 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 spring:
   application:
@@ -10,58 +10,33 @@ spring:
         mvc:
           routes:
             - id: user-service-route
-              uri: http://localhost:8081
+              uri: ${USER_SERVICE_URL:http://localhost:8081}
               predicates:
                 - Path=/api/users/**
             - id: station-service-route
-              uri: http://localhost:8082
+              uri: ${STATION_SERVICE_URL:http://localhost:8082}
               predicates:
                 - Path=/api/stations/**
             - id: booking-service-route
-              uri: http://localhost:8083
+              uri: ${BOOKING_SERVICE_URL:http://localhost:8083}
               predicates:
                 - Path=/api/bookings/**
             - id: billing-service-route
-              uri: http://localhost:8084
+              uri: ${BILLING_SERVICE_URL:http://localhost:8084}
               predicates:
                 - Path=/api/billing/**
             - id: tariff-service-route
-              uri: http://localhost:8085
+              uri: ${TARIFF_SERVICE_URL:http://localhost:8085}
               predicates:
                 - Path=/api/tariffs/**
             - id: energy-monitoring-service-route
-              uri: http://localhost:8086
+              uri: ${ENERGY_SERVICE_URL:http://localhost:8086}
               predicates:
                 - Path=/api/energy/**
-      routes:
-        - id: user-service-route
-          uri: http://localhost:8081
-          predicates:
-            - Path=/api/users/**
-        - id: station-service-route
-          uri: http://localhost:8082
-          predicates:
-            - Path=/api/stations/**
-        - id: booking-service-route
-          uri: http://localhost:8083
-          predicates:
-            - Path=/api/bookings/**
-        - id: billing-service-route
-          uri: http://localhost:8084
-          predicates:
-            - Path=/api/billing/**
-        - id: tariff-service-route
-          uri: http://localhost:8085
-          predicates:
-            - Path=/api/tariffs/**
-        - id: energy-monitoring-service-route
-          uri: http://localhost:8086
-          predicates:
-            - Path=/api/energy/**
 
 eureka:
   client:
     service-url:
-      defaultZone: http://localhost:8761/eureka/
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
     register-with-eureka: true
     fetch-registry: true
